@@ -141,3 +141,15 @@ The original splits, three classes, and predictor allowlists are retained. Numer
 The latest month inside each fitting partition selects the epoch count. Fresh preprocessing and a fresh network then refit that whole partition for the selected count; outer validation never selects epochs. Five original calendar folds compare two configurations per task, followed by seeds 42/43/44. The declared CPU budget is 60 epochs, patience 8, two threads, and a 128–64 ReLU/dropout architecture. Training histories, epoch/support tables, bounds, seed variability, comparisons, predictions, plots, and analysis are saved under `outputs/deep_learning/`.
 
 Model directories contain `model.pt` (state dict and target statistics), fitted preprocessing, and metadata. `NeuralModelBundle.load(directory).predict_frame(data)` performs inference; automatic save/reload checks run during the notebook. Artifacts are development models, not final test-evaluated models. The original test set remains unread, and snapshot/follow-up limitations remain applicable.
+
+## Part 2: conditioned Ridge (revision of Notebook 08)
+
+Run `notebooks/08b_conditioned_ridge.ipynb` after Notebook 08. `Python/conditioned_ridge.py` refits the same Ridge candidates after clipping numeric predictors to their training 0.5–99.5% quantiles and applying log1p to heavy-tailed amounts and ratios (the conditioning used by Notebook 10). It addresses the validation failure caused by joint applications with primary income near $1. Selection uses training CV only; Notebook 08 outputs are unchanged. Results are saved under `outputs/supervised_conditioned_ridge/`.
+
+## Part 2: clustering
+
+Run `notebooks/11_clustering.ipynb`. `Python/clustering.py` clusters a seeded 50,000-row training-period sample of the classification cohort on FICO, DTI, credit-history length, revolving utilization and log income. KMeans (k = 2–10, chosen by silhouette) and Gaussian mixtures (k = 2–10, full/diag covariance, chosen by the BIC elbow) are compared with silhouette, Davies-Bouldin and Calinski-Harabasz. Stability is the pairwise ARI over 10 refits on independent samples; 2015–2016 borrowers are assigned without refitting to check temporal drift. Outcome classes describe clusters but are never inputs. Results and the saved models are under `outputs/clustering/`.
+
+## Part 2: fairness
+
+Run `notebooks/11b_fairness.ipynb` after Notebook 09. `Python/fairness.py` compares the saved validation predictions of the histogram gradient boosting models across home ownership, US Census region, application type and training-defined income quartiles. Nothing is refitted and no test rows are read. Results are under `outputs/fairness/`.
