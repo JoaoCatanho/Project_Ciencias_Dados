@@ -2,6 +2,7 @@ dropped_column,reason
 collection_recovery_fee,post-origination leakage
 debt_settlement_flag,post-origination leakage
 debt_settlement_flag_date,post-origination leakage
+deferral_term,post-origination leakage
 hardship_amount,post-origination leakage
 hardship_dpd,post-origination leakage
 hardship_end_date,post-origination leakage
@@ -17,10 +18,13 @@ hardship_type,post-origination leakage
 last_credit_pull_d,post-origination leakage
 last_fico_range_high,post-origination leakage
 last_fico_range_low,post-origination leakage
+last_pymnt_amnt,post-origination leakage
 last_pymnt_d,post-origination leakage
 next_pymnt_d,post-origination leakage
+orig_projected_additional_accrued_interest,post-origination leakage
 out_prncp,post-origination leakage
 out_prncp_inv,post-origination leakage
+payment_plan_start_date,post-origination leakage
 recoveries,post-origination leakage
 settlement_amount,post-origination leakage
 settlement_date,post-origination leakage

@@ -1,0 +1,14 @@
+{
+  "source": "training-period sample only",
+  "kmeans_rule": "highest silhouette",
+  "gmm_rule": "lowest-BIC covariance type, k at BIC elbow",
+  "models": {
+    "kmeans": {
+      "k": 2
+    },
+    "gmm": {
+      "k": 6,
+      "covariance_type": "full"
+    }
+  }
+}

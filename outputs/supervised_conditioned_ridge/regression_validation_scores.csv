@@ -1,0 +1,2 @@
+model,parameters,n_train,n_evaluation,n_features,fit_seconds,predict_seconds,train_primary,converged,fit_warnings,n_iterations,mae,rmse,r2,task,partition,preprocessing_seconds,preprocessing_notes
+ridge,"{""alpha"": 10.0}",466345,855502,105,0.5286591000003682,0.204573299999538,2.7756554690573774,True,,0,2.9087408452411205,3.6182679489501424,0.39319558927360865,regression,validation,11.160470699999678,

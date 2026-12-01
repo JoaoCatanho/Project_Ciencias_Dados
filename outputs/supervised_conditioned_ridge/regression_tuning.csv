@@ -1,0 +1,4 @@
+model,parameters,cv_mean,cv_std,n_folds,converged,mean_fit_seconds,eligible
+ridge,"{""alpha"": 0.1}",4.187066585730987,3.3964109348261045,5,True,0.09634408000001712,True
+ridge,"{""alpha"": 10.0}",2.631653394475989,0.5322809526186478,5,True,0.06582443999996031,True
+ridge,"{""alpha"": 1000.0}",2.636911159091923,0.5205967544785541,5,True,0.06713008000024275,True

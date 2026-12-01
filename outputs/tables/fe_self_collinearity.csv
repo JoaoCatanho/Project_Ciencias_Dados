@@ -1,8 +1,8 @@
 feature,max_self_collinearity,partner
 loan_to_income,0.9581392143757925,installment_burden
 installment_burden,0.9581392143757925,loan_to_income
-revol_util_bucket,0.9516033589777109,util_x_fico
 util_x_fico,0.9516033589777109,revol_util_bucket
+revol_util_bucket,0.9516033589777109,util_x_fico
 dti_x_loan_to_income,0.8112118619699975,loan_to_income
 loan_per_term,0.7541238344426923,rate_burden
 rate_burden,0.7541238344426923,loan_per_term

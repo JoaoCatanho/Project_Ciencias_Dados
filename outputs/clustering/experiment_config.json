@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "seed": 42,
+    "features": [
+      "fico_range_low",
+      "dti",
+      "credit_hist_months",
+      "revol_util",
+      "annual_inc"
+    ],
+    "log_features": [
+      "annual_inc"
+    ],
+    "sample_size": 50000,
+    "validation_sample_size": 50000,
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "kmeans_n_init": 10,
+    "covariance_types": [
+      "full",
+      "diag"
+    ],
+    "gmm_n_init": 3,
+    "silhouette_sample": 10000,
+    "stability_runs": 10,
+    "lower_quantile": 0.005,
+    "upper_quantile": 0.995
+  },
+  "split": {
+    "date_col": "issue_d",
+    "train_end": "2014-12",
+    "val_end": "2016-12"
+  },
+  "n_train_available": 451671,
+  "n_fit": 50000,
+  "n_validation_profiled": 50000,
+  "test_policy": "No test rows read"
+}

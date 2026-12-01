@@ -1,0 +1,9 @@
+{
+  "metric": "rmse",
+  "source": "training CV only",
+  "models": {
+    "ridge": {
+      "alpha": 10.0
+    }
+  }
+}
