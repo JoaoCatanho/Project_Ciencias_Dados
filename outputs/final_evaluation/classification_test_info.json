@@ -1,0 +1,24 @@
+{
+  "task": "classification",
+  "n_development": 1129813,
+  "n_test": 249789,
+  "development_period": [
+    "2007-06-01",
+    "2016-12-01"
+  ],
+  "test_period": [
+    "2017-01-01",
+    "2018-12-01"
+  ],
+  "config": {
+    "seed": 42,
+    "blas_threads": 2,
+    "neural_seeds": [
+      42,
+      43,
+      44
+    ],
+    "min_month_size": 1000
+  },
+  "policy": "frozen CV-selected hyperparameters; refit on training + validation; test scored once"
+}
