@@ -153,3 +153,7 @@ Run `notebooks/11_clustering.ipynb`. `Python/clustering.py` clusters a seeded 50
 ## Part 2: fairness
 
 Run `notebooks/11b_fairness.ipynb` after Notebook 09. `Python/fairness.py` compares the saved validation predictions of the histogram gradient boosting models across home ownership, US Census region, application type and training-defined income quartiles. Nothing is refitted and no test rows are read. Results are under `outputs/fairness/`.
+
+## Part 2: final comparison and test evaluation
+
+Run `notebooks/12_final_evaluation.ipynb` last. `Python/final_evaluation.py` builds the development comparison tables (training-CV mean ± standard deviation and validation score of every CV-selected model) from the saved outputs of Notebooks 06–10 and 08b, plus the clustering comparison from Notebook 11. It then refits each selected configuration once on 2007–2016 (training + validation), with preprocessing fitted on those rows only, and scores the 2017–2018 test period once; a guard refuses a second test scoring. Results are under `outputs/final_evaluation/`. Final fitted models are saved to `models/final/` (not committed because of their size; shared as a zip).
