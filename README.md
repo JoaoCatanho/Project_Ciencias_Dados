@@ -32,7 +32,7 @@ Project_Ciencias_Dados/
 ├── outputs/               resultados do Python: figuras, tabelas, JSON do split e do plano de preditores,
 │                          e uma pasta por notebook da parte 2 (knn/, supervised/, ensembles/, ...)
 ├── outputs_R/             resultados do R (figuras, tabelas, recipe)
-├── models/final/          modelos finais (fora do Git por causa do tamanho; ver "Modelos finais")
+├── models/final/          modelos finais
 └── Relatorio/             relatório final (PDF) e executive summary
 ```
 
@@ -181,11 +181,11 @@ Run `notebooks/11b_fairness.ipynb` after Notebook 09. `Python/fairness.py` compa
 
 ## Part 2: final comparison and test evaluation
 
-Run `notebooks/12_final_evaluation.ipynb` last. `Python/final_evaluation.py` builds the development comparison tables (training-CV mean ± standard deviation and validation score of every CV-selected model) from the saved outputs of Notebooks 06–10 and 08b, plus the clustering comparison from Notebook 11. It then refits each selected configuration once on 2007–2016 (training + validation), with preprocessing fitted on those rows only, and scores the 2017–2018 test period once; a guard refuses a second test scoring. Results are under `outputs/final_evaluation/`. Final fitted models are saved to `models/final/` (not committed because of their size; shared as a zip).
+Run `notebooks/12_final_evaluation.ipynb` last. `Python/final_evaluation.py` builds the development comparison tables (training-CV mean ± standard deviation and validation score of every CV-selected model) from the saved outputs of Notebooks 06–10 and 08b, plus the clustering comparison from Notebook 11. It then refits each selected configuration once on 2007–2016 (training + validation), with preprocessing fitted on those rows only, and scores the 2017–2018 test period once; a guard refuses a second test scoring. Results are under `outputs/final_evaluation/`. Final fitted models are saved to `models/final/` modelos finais (ver "Modelos finais")
 
 ## Modelos finais e deployment
 
-Os modelos finais (re-treinados em 2007–2016) estão em `models/final/`, que não está no Git por causa do tamanho.
+Os modelos finais (re-treinados em 2007–2016) estão em `models/final/`, que também está no repositório.
 
 Cada modelo scikit-learn é um ficheiro `joblib` (`<tarefa>_<modelo>.joblib`) com o pré-processamento já ajustado (medianas do imputador, escala, categorias do one-hot, limites de corte), o modelo treinado, as colunas de entrada, os hiperparâmetros e a definição do split. Assim, um pedido novo passa exatamente pelas mesmas transformações do treino. Os MLP ficam numa pasta com `model.pt` (state dict do PyTorch), o pré-processamento e os metadados.
 
